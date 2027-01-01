@@ -13,12 +13,12 @@ HTML, CSS et JavaScript natifs. Aucune dépendance, aucune compilation, aucune r
 |---|---|---|
 | `nom` | prénom, 40 caractères au plus | vœux sans prénom |
 | `sexe` | `f` ou `m` (`féminin`, `masculin`, `femme`, `homme` acceptés) | déduit de la relation si possible, sinon tournure neutre |
-| `relation` | `maman`, `papa`, `frere`, `soeur`, `grandfrere`, `grandesoeur`, `ami`, `amie`, `cousin`, `cousine`, `collegue`, `partenaire`, `personnespeciale` | message neutre |
+| `relation` | `maman`, `papa`, `frere`, `soeur`, `grandfrere`, `grandesoeur`, `ami`, `amie`, `cousin`, `cousine`, `tantie`, `collegue`, `partenaire`, `personnespeciale` | message neutre |
 | `message` | texte libre, 600 caractères au plus | message prévu pour la relation |
 
 Accents, majuscules, espaces et tirets sont tolérés : `Grande sœur` équivaut à `grandesoeur`. Si `sexe` contredit la relation, celle-ci s'accorde (`ami` et `f` donnent « amie »).
 
-`collegue` et `partenaire` (compris comme partenaire professionnel) utilisent le vouvoiement ; les autres relations, le tutoiement.
+`tantie`, `collegue` et `partenaire` (compris comme partenaire professionnel) utilisent le vouvoiement ; les autres relations, le tutoiement.
 
 ## Modifier les textes
 

@@ -85,6 +85,12 @@
       message: "Nos histoires de famille me font toujours sourire, et tu es dans les meilleures. Que cette année t'apporte la santé, la joie, et la réussite dans ce qui te tient à cœur. Hâte de te revoir et de rattraper le temps perdu.",
       formule: 'Bien affectueusement,'
     },
+    tantie: {
+      libelle: 'Tantie', genre: 'f', adresse: 'vous',
+      salut: 'À ma chère tantie,',
+      message: "Merci pour votre bienveillance, vos conseils et votre place dans la famille. Que 2027 vous garde en bonne santé, dans la paix et la joie, avec tous ceux que vous aimez.",
+      formule: 'Avec respect et affection,'
+    },
     collegue: {
       libelle: 'Collègue', adresse: 'vous',
       salut: { m: 'À mon cher collègue,', f: 'À ma chère collègue,', n: 'À vous, avec qui je travaille,' },
