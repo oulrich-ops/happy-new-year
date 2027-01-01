@@ -58,6 +58,10 @@ Puis ouvrir <http://localhost:8000/generateur.html>. Les liens créés en local 
 
 Si l'adresse du site change, remplacer `https://oulrich-ops.github.io/happy-new-year/` dans les balises `canonical`, `og:url` et `og:image` de `index.html`. WhatsApp a besoin de l'adresse complète pour afficher l'image d'aperçu.
 
+## Droits
+
+© 2027 Kiswendsida O. All rights reserved. Les polices restent sous leur licence SIL OFL.
+
 ## Confidentialité
 
 - Les paramètres sont lisibles par toute personne qui a le lien, et par l'hébergeur dans ses journaux. N'y mettre rien de confidentiel.
