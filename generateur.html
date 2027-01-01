@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Générateur de liens · Vœux 2027</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#FAF7F0">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/polices.css">
+  <link rel="stylesheet" href="css/generateur.css">
+  <script src="js/messages.js" defer></script>
+  <script src="js/generateur.js" defer></script>
+</head>
+<body>
+  <main class="atelier">
+    <form id="formulaire" novalidate>
+      <h1>À qui écrivez-vous ?</h1>
+
+      <div class="champ">
+        <label for="nom">Prénom</label>
+        <input id="nom" name="nom" type="text" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" aria-describedby="nom-erreur">
+        <p class="erreur" id="nom-erreur" role="alert"></p>
+      </div>
+
+      <fieldset class="champ">
+        <legend>Relation</legend>
+        <div class="choix" id="relations"></div>
+      </fieldset>
+
+      <fieldset class="champ">
+        <legend>Sexe</legend>
+        <div class="choix">
+          <label><input type="radio" name="sexe" value="f"><span>Féminin</span></label>
+          <label><input type="radio" name="sexe" value="m"><span>Masculin</span></label>
+        </div>
+      </fieldset>
+
+      <div class="champ">
+        <label for="message">Message personnalisé <span class="option">facultatif</span></label>
+        <textarea id="message" name="message" rows="4" aria-describedby="message-aide"></textarea>
+        <p class="aide" id="message-aide"><span>Il remplace le message prévu pour cette relation.</span> <span id="compte"></span></p>
+      </div>
+
+      <button class="principal" type="submit">Générer le lien</button>
+    </form>
+
+    <aside class="apercu" aria-label="Aperçu">
+      <div class="feuille">
+        <p class="feuille-titre" id="a-titre"></p>
+        <p class="feuille-salut" id="a-salut"></p>
+        <p class="feuille-message" id="a-message"></p>
+        <p class="feuille-formule" id="a-formule"></p>
+        <p class="feuille-signature" id="a-signature"></p>
+      </div>
+
+      <section class="resultat" id="resultat" aria-label="Lien personnalisé" hidden>
+        <label for="lien" id="lien-titre">Le lien</label>
+        <input id="lien" type="text" readonly>
+        <p class="avertissement" id="local" hidden>Ce lien ne marche que sur cet ordinateur. Ouvrez le générateur depuis le site en ligne pour créer un lien à envoyer.</p>
+        <div class="actions">
+          <a class="principal" id="partager" target="_blank" rel="noopener">Partager sur WhatsApp</a>
+          <button id="copier" type="button">Copier le lien</button>
+          <a id="voir" target="_blank" rel="noopener">Prévisualiser</a>
+        </div>
+        <p class="etat" id="etat" role="status"></p>
+        <button class="autre" id="autre" type="button">Préparer un autre lien</button>
+      </section>
+    </aside>
+  </main>
+  <footer>Le prénom et le message sont visibles dans le lien. N’y mettez rien de confidentiel. Cette page n’enregistre rien, mais elle n’est pas protégée : toute personne qui en a l’adresse peut l'ouvrir.</footer>
+</body>
+</html>

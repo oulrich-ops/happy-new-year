@@ -1,0 +1,252 @@
+/* ==========================================================================
+   Le fil d'or : page de vœux
+   Pensé d'abord pour un téléphone tenu à la verticale, ouvert depuis WhatsApp.
+   ========================================================================== */
+
+:root {
+  --nuit: #080D1A;
+  --marine: #16255C;
+  --or: #D8B878;
+  --or-clair: #F0DCAE;
+  --ivoire: #FAF7F0;
+  --brume: #B9BDD0;
+
+  --titre: 'Newsreader Titre', 'Iowan Old Style', Georgia, serif;
+  --texte: 'Newsreader Texte', 'Iowan Old Style', Georgia, serif;
+  --sans: 'Hanken', system-ui, sans-serif;
+
+  --glisse: cubic-bezier(.19, 1, .22, 1);
+  --marge: clamp(24px, 7vw, 72px);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body { height: 100%; margin: 0; overflow: hidden; overscroll-behavior: none; }
+
+html { background: var(--nuit); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+
+body {
+  color: var(--ivoire);
+  font-family: var(--texte);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
+}
+
+h1, h2, p { margin: 0; font-weight: inherit; }
+h1:focus, h2:focus { outline: none; }
+
+/* --------------------------------------------------------------- Le ciel --
+   De la nuit du 31 au premier matin : l'aube monte d'un cran à chaque acte. */
+
+.ciel, .ciel > div, #fil, main { position: fixed; top: 0; left: 0; width: 100%; height: 100vh; height: 100dvh; }
+.ciel { overflow: hidden; background: var(--nuit); }
+
+.ciel-marine {
+  background:
+    radial-gradient(120% 62% at 50% 108%, #22377C 0%, rgba(22, 37, 92, .8) 38%, rgba(22, 37, 92, 0) 100%),
+    radial-gradient(90% 50% at 82% -8%, rgba(22, 37, 92, .55), rgba(22, 37, 92, 0) 100%);
+  opacity: .5;
+  transition: opacity 3.2s ease;
+}
+
+.ciel-aube {
+  background:
+    radial-gradient(95% 24% at 50% 103%, rgba(252, 226, 168, .85) 0%, rgba(222, 180, 108, .42) 42%, rgba(216, 184, 120, 0) 100%),
+    radial-gradient(150% 46% at 50% 106%, rgba(190, 134, 96, .5) 0%, rgba(92, 78, 128, .26) 50%, rgba(40, 50, 110, 0) 100%);
+  opacity: 0;
+  transform: translate3d(0, 16%, 0);
+  transition: opacity 3.6s ease, transform 5s var(--glisse);
+}
+
+[data-acte="revelation"] .ciel-marine { opacity: .78; }
+[data-acte="souhaits"] .ciel-marine { opacity: .95; }
+[data-acte="final"] .ciel-marine { opacity: 1; }
+[data-acte="revelation"] .ciel-aube { opacity: .3; transform: translate3d(0, 11%, 0); }
+[data-acte="souhaits"] .ciel-aube { opacity: calc(.4 + var(--avancee, 0) * .3); transform: translate3d(0, calc(9% - var(--avancee, 0) * 6%), 0); }
+[data-acte="final"] .ciel-aube { opacity: 1; transform: none; }
+
+/* L'éclat qui accompagne la naissance de 2027, puis la signature. */
+.ciel-lueur {
+  background: radial-gradient(circle at var(--x, 50%) var(--y, 45%), rgba(255, 222, 156, .6) 0%, rgba(226, 172, 84, .24) 18%, rgba(190, 130, 60, 0) 50%);
+  mix-blend-mode: screen;
+  opacity: 0;
+}
+.ciel-lueur.jaillit { animation: jaillir 2.6s ease-out; }
+@keyframes jaillir { 0% { opacity: 0; } 14% { opacity: 1; } 100% { opacity: 0; } }
+
+#fil { pointer-events: none; }
+
+/* --------------------------------------------------------------- Scènes -- */
+
+.scene {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column; align-items: center;
+  padding: max(28px, env(safe-area-inset-top)) var(--marge) max(30px, calc(env(safe-area-inset-bottom) + 18px));
+  text-align: center;
+  opacity: 0; visibility: hidden;
+  transition: opacity .7s ease, visibility 0s .7s;
+}
+.scene.active { opacity: 1; visibility: visible; transition: opacity .7s ease; }
+
+.cadre { pointer-events: none; flex: none; }
+.largeur { width: 100%; }
+
+.revele {
+  opacity: 0; transform: translate3d(0, 14px, 0);
+  transition: opacity .35s ease, transform .35s ease;
+}
+.revele.vu { opacity: 1; transform: none; transition: opacity 1.3s ease, transform 1.5s var(--glisse); }
+
+.mot { display: inline-block; opacity: 0; transform: translate3d(0, .5em, 0); }
+.vu > .mot { opacity: 1; transform: none; transition: opacity .9s ease var(--d, 0ms), transform 1.2s var(--glisse) var(--d, 0ms); }
+
+/* Le nom apparaît comme éclairé par une lumière qui passe, de gauche à droite. */
+.prenom, .signature {
+  display: inline-block; max-width: 100%;
+  font-family: var(--titre); font-weight: 300;
+  line-height: 1.12; letter-spacing: -.022em; white-space: nowrap;
+  padding: .06em .1em .12em;
+  -webkit-mask-image: linear-gradient(100deg, #000 0 33%, transparent 60%);
+  mask-image: linear-gradient(100deg, #000 0 33%, transparent 60%);
+  -webkit-mask-size: 320% 100%; mask-size: 320% 100%;
+  -webkit-mask-position: 100% 0; mask-position: 100% 0;
+}
+.prenom.vu, .signature.vu {
+  -webkit-mask-position: 0 0; mask-position: 0 0;
+  transition: -webkit-mask-position 2.6s cubic-bezier(.3, .1, .2, 1), mask-position 2.6s cubic-bezier(.3, .1, .2, 1);
+}
+.sur-plusieurs-lignes { white-space: normal; overflow-wrap: anywhere; line-height: 1.05; }
+
+/* ------------------------------------------------------------ I. Accueil -- */
+
+.accueil { justify-content: center; }
+.surtitre { font-family: var(--titre); font-style: italic; font-size: clamp(20px, 5.4vw, 28px); color: var(--or-clair); }
+.prenom { margin-top: .1em; font-size: clamp(76px, 25vw, 208px); }
+.cadre-horizon { width: calc(100% + var(--marge) * 2); height: 40px; margin: 2px calc(var(--marge) * -1) clamp(48px, 9vh, 88px); }
+
+/* --------------------------------------------------------------- Boutons -- */
+
+.bouton {
+  --lx: 50%; --ly: 50%;
+  position: relative; isolation: isolate; overflow: hidden;
+  flex: none; min-height: 56px; padding: 0 34px;
+  border: 1px solid rgba(216, 184, 120, .5); border-radius: 2px;
+  background: rgba(8, 13, 26, .34);
+  color: var(--ivoire);
+  font: 500 16px/1 var(--sans); letter-spacing: .012em;
+  cursor: pointer; touch-action: manipulation;
+}
+.bouton::before {
+  content: ''; position: absolute; z-index: -1; inset: 0;
+  background: radial-gradient(130px circle at var(--lx) var(--ly), rgba(240, 220, 174, .5), rgba(216, 184, 120, .12) 60%, transparent);
+  opacity: 0; transition: opacity .6s ease;
+}
+/* Un reflet glisse sur l'arête supérieure du bouton. */
+.bouton::after {
+  content: ''; position: absolute; top: 0; left: 0; width: 45%; height: 1px;
+  background: linear-gradient(90deg, transparent, #FFF3D6, transparent);
+  transform: translate3d(-110%, 0, 0);
+}
+.bouton.vu::after { animation: arete 5.5s ease-in-out 1.6s infinite; }
+@keyframes arete { 0% { transform: translate3d(-110%, 0, 0); } 38%, 100% { transform: translate3d(330%, 0, 0); } }
+.bouton span { display: inline-block; transition: transform .6s var(--glisse); }
+.bouton:active::before { opacity: 1; transition-duration: .1s; }
+.bouton:active span { transform: scale(.975); }
+@media (hover: hover) {
+  .bouton:hover::before { opacity: 1; }
+  .bouton:hover { border-color: var(--or); }
+  .discret:hover { color: var(--ivoire); }
+}
+
+.discret {
+  min-height: 48px; padding: 0 16px; border: 0; background: none;
+  color: var(--brume); font: 500 15px/1 var(--sans);
+  text-decoration: underline; text-decoration-color: rgba(216, 184, 120, .55);
+  text-decoration-thickness: 1px; text-underline-offset: 7px;
+  cursor: pointer; touch-action: manipulation; transition: color .3s ease;
+}
+:focus-visible { outline: 2px solid var(--or-clair); outline-offset: 4px; }
+
+/* --------------------------------------------------------- II. Révélation -- */
+
+.cadre-grand { position: absolute; top: 24%; left: 7%; width: 86%; height: 44%; max-width: 940px; margin: 0 auto; right: 7%; }
+.cadre-annee { width: min(52vw, 250px); height: clamp(64px, 12vh, 104px); margin-top: clamp(8px, 3.5vh, 44px); }
+
+.lettre { flex: 1; min-height: 0; width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.lettre-corps {
+  min-height: 0; max-width: 600px; padding: 26px 2px; margin-bottom: 6px;
+  overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
+  -webkit-mask-image: linear-gradient(transparent, #000 24px, #000 calc(100% - 28px), transparent);
+  mask-image: linear-gradient(transparent, #000 24px, #000 calc(100% - 28px), transparent);
+  scrollbar-width: none;
+}
+.lettre-corps::-webkit-scrollbar { display: none; }
+.annonce { font-family: var(--titre); font-size: clamp(28px, 9vw, 60px); line-height: 1.1; letter-spacing: -.015em; text-wrap: balance; overflow-wrap: anywhere; }
+.salut { margin-top: 1.1em; font-family: var(--titre); font-style: italic; font-size: clamp(21px, 5.7vw, 27px); line-height: 1.3; color: var(--or-clair); }
+.message { margin-top: .85em; font-size: clamp(18px, 4.9vw, 22px); line-height: 1.56; white-space: pre-line; overflow-wrap: anywhere; text-wrap: pretty; }
+.message.court { text-wrap: balance; }
+.message.long { font-size: clamp(17px, 4.5vw, 20px); line-height: 1.52; }
+
+/* ---------------------------------------------------------- III. Souhaits -- */
+
+.souhaits { cursor: pointer; justify-content: center; touch-action: manipulation; -webkit-user-select: none; user-select: none; }
+.cadre-figure { width: min(100%, 560px); height: min(42vh, 400px); }
+.souhait { width: 100%; min-height: 190px; margin-top: clamp(20px, 5vh, 52px); }
+.souhait-titre { font-family: var(--titre); font-size: clamp(50px, 14.5vw, 96px); line-height: 1.08; letter-spacing: -.02em; }
+.souhait-phrase { max-width: 25em; margin: .7em auto 0; font-size: clamp(19px, 5.2vw, 23px); line-height: 1.48; color: #E4E3E6; text-wrap: balance; }
+.souhait-titre, .souhait-phrase { opacity: 0; transition: opacity .35s ease; }
+.souhait-titre.vu { opacity: 1; transition: opacity 1.2s ease; }
+.souhait-phrase.vu { opacity: 1; }
+
+.reperes { position: absolute; bottom: max(14px, env(safe-area-inset-bottom)); left: var(--marge); right: var(--marge); display: flex; align-items: center; justify-content: center; gap: 10px; }
+.reperes-traits { display: flex; flex: 1; max-width: 300px; }
+.repere { flex: 1; height: 48px; padding: 0 3px; border: 0; background: none; cursor: pointer; }
+.repere i { display: block; height: 2px; background: rgba(250, 247, 240, .26); overflow: hidden; }
+.repere i::before { content: ''; display: block; height: 100%; background: var(--or-clair); transform: scaleX(var(--p, 0)); transform-origin: left; }
+#pause { min-width: 92px; padding: 0 6px; }
+
+/* ---------------------------------------------------------- IV. Signature -- */
+
+.final { justify-content: center; }
+.cadre-source { position: absolute; top: 42%; left: 50%; width: 5px; height: 5px; margin-left: -2.5px; }
+.formule { font-family: var(--titre); font-style: italic; font-size: clamp(22px, 6vw, 31px); color: var(--or-clair); }
+.signature { margin-top: .16em; font-size: clamp(62px, 18.4vw, 168px); }
+.cadre-paraphe { width: min(76vw, 520px); height: clamp(44px, 8vh, 72px); }
+.envoi { margin-top: clamp(24px, 5vh, 44px); font-size: clamp(19px, 5vw, 23px); }
+.final .discret { margin-top: clamp(40px, 9vh, 88px); color: var(--ivoire); }
+
+.sans-script { position: relative; max-width: 30em; margin: 20vh auto 0; padding: 0 24px; font-size: 21px; line-height: 1.5; text-align: center; }
+
+/* ------------------------------------------- Téléphone couché, écran bas -- */
+
+@media (max-height: 520px) and (orientation: landscape) {
+  .prenom { font-size: min(25vw, 34vh); }
+  .cadre-horizon { height: 24px; margin-bottom: 18px; }
+  .revelation { flex-direction: row; gap: 5vw; }
+  .cadre-annee { width: 30vw; height: 60vh; margin: 0; }
+  .lettre { align-self: stretch; }
+  .lettre-corps { padding: 18px 2px; }
+  .revelation .bouton { min-height: 48px; }
+  .annonce { font-size: 30px; }
+  .message, .message.court { text-wrap: balance; }
+.message.long { font-size: 17px; }
+  .souhaits { flex-direction: row; gap: 5vw; padding-bottom: 64px; }
+  .cadre-figure { width: 40vw; height: 60vh; }
+  .souhait { flex: 1; min-height: 0; margin: 0; }
+  .souhait-titre { font-size: 50px; }
+  .signature { font-size: 27vh; }
+  .cadre-paraphe { height: 30px; }
+  .envoi { margin-top: 8px; }
+  .final .discret { margin-top: 6px; }
+}
+
+/* ------------------------------------------------------ Mouvement réduit -- */
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; }
+  .revele, .revele.vu, .mot, .vu > .mot { transform: none; transition: opacity .4s ease; }
+  .prenom, .signature { -webkit-mask-image: none; mask-image: none; opacity: 0; }
+  .prenom.vu, .signature.vu { opacity: 1; transition: opacity .4s ease; }
+  .ciel-marine, .ciel-aube { transition: none; }
+}

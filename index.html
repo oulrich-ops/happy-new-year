@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Une attention particulière · Vœux 2027</title>
+  <meta name="description" content="Quelques mots choisis pour vous, à l'occasion de la nouvelle année 2027. De la part de Kiswendsida.">
+  <meta name="theme-color" content="#080D1A">
+  <meta name="color-scheme" content="dark">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
+
+  <!-- Si l'adresse du site change, remplacer ces trois URL (voir README). -->
+  <link rel="canonical" href="https://oulrich-ops.github.io/happy-new-year/">
+  <meta property="og:url" content="https://oulrich-ops.github.io/happy-new-year/">
+  <meta property="og:image" content="https://oulrich-ops.github.io/happy-new-year/assets/images/partage.jpg">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="Vœux 2027">
+  <meta property="og:title" content="Une attention particulière, rien que pour vous">
+  <meta property="og:description" content="Quelques mots pour la nouvelle année, de la part de Kiswendsida.">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="2027 écrit d'un seul fil d'or sur un ciel de nuit">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/newsreader-titre-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/newsreader-italique-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/polices.css">
+  <link rel="stylesheet" href="css/style.css">
+
+  <script src="js/messages.js" defer></script>
+  <script src="js/animations.js" defer></script>
+  <script src="js/app.js" defer></script>
+</head>
+<body data-acte="nuit">
+  <div class="ciel" aria-hidden="true">
+    <div class="ciel-marine"></div>
+    <div class="ciel-aube"></div>
+    <div class="ciel-lueur" id="lueur"></div>
+  </div>
+  <canvas id="fil" aria-hidden="true"></canvas>
+
+  <main>
+    <!-- I. L'accueil -->
+    <section class="scene accueil" id="accueil" aria-label="Accueil">
+      <p class="surtitre revele" data-rang="1">Une attention particulière pour…</p>
+      <div class="largeur"><h1 class="prenom" id="prenom" tabindex="-1"></h1></div>
+      <div class="cadre cadre-horizon" id="cadre-horizon"></div>
+      <button class="bouton revele" id="ouvrir" type="button" data-rang="4"><span>Découvrir mes vœux</span></button>
+    </section>
+
+    <!-- II. La révélation -->
+    <section class="scene revelation" id="revelation" aria-label="Message">
+      <div class="cadre cadre-grand" id="cadre-grand"></div>
+      <div class="cadre cadre-annee" id="cadre-annee"></div>
+      <div class="lettre">
+        <div class="lettre-corps" id="lettre-corps">
+          <h2 class="annonce" id="annonce" tabindex="-1"></h2>
+          <p class="salut" id="salut"></p>
+          <p class="message" id="message"></p>
+        </div>
+        <button class="bouton revele" id="suite" type="button"><span>Voir mes souhaits</span></button>
+      </div>
+    </section>
+
+    <!-- III. Les souhaits -->
+    <section class="scene souhaits" id="souhaits" aria-label="Cinq souhaits">
+      <div class="cadre cadre-figure" id="cadre-figure"></div>
+      <div class="souhait" id="souhait" aria-live="polite">
+        <h2 class="souhait-titre" id="souhait-titre" tabindex="-1"></h2>
+        <p class="souhait-phrase" id="souhait-phrase"></p>
+      </div>
+      <div class="reperes">
+        <div class="reperes-traits" id="reperes"></div>
+        <button class="discret" id="pause" type="button">Pause</button>
+      </div>
+    </section>
+
+    <!-- IV. La signature -->
+    <section class="scene final" id="final" aria-label="Signature">
+      <div class="cadre cadre-source" id="cadre-source"></div>
+      <p class="formule revele" id="formule" data-rang="0"></p>
+      <div class="largeur"><h2 class="signature" id="signature" tabindex="-1"></h2></div>
+      <div class="cadre cadre-paraphe" id="cadre-paraphe"></div>
+      <p class="envoi revele" data-rang="5">Meilleurs vœux pour 2027.</p>
+      <button class="discret revele" id="revoir" type="button" data-rang="9">Revoir les vœux</button>
+    </section>
+  </main>
+
+  <noscript>
+    <div class="sans-script">
+      <p>Bonne année 2027.</p>
+      <p>Que cette nouvelle année vous apporte la santé, la paix et de belles raisons d'avancer.</p>
+      <p>Avec toute mon affection, Kiswendsida</p>
+    </div>
+  </noscript>
+</body>
+</html>
