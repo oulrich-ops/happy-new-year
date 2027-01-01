@@ -11,6 +11,7 @@
   /*  Réglages                                                           */
   /* ------------------------------------------------------------------ */
 
+  // Signature utilisée quand le lien ne précise pas « de ».
   const EXPEDITEUR = 'Kiswendsida';
   const ANNEE = '2027';
   const LIMITES = { nom: 40, message: 600 };
@@ -232,7 +233,7 @@
       salut: typo(salut),
       message: typo(perso || modele.message),
       formule: typo(modele.formule),
-      signature: EXPEDITEUR,
+      signature: nettoyerNom(p.get('de')) || EXPEDITEUR,
       souhaits: SOUHAITS.map((s) => ({ ...s, phrase: typo(s.phrase) }))
     };
   }
@@ -247,7 +248,7 @@
   }
 
   const api = {
-    RELATIONS, LIMITES, ANNEE,
+    RELATIONS, LIMITES, ANNEE, EXPEDITEUR,
     composer, invitation, accorder, nettoyerNom, nettoyerMessage
   };
 

@@ -45,6 +45,12 @@
         <p class="aide" id="message-aide"><span>Il remplace le message prévu pour cette relation.</span> <span id="compte"></span></p>
       </div>
 
+      <div class="champ">
+        <label for="de">Votre prénom, pour la signature</label>
+        <input id="de" name="de" type="text" autocomplete="given-name" autocapitalize="words" spellcheck="false" enterkeyhint="done" aria-describedby="de-erreur">
+        <p class="erreur" id="de-erreur" role="alert"></p>
+      </div>
+
       <button class="principal" type="submit">Générer le lien</button>
     </form>
 

@@ -5,11 +5,15 @@
 (function () {
   'use strict';
 
-  const { RELATIONS, LIMITES, composer, invitation, accorder, nettoyerNom, nettoyerMessage } = window.Voeux;
+  const { RELATIONS, LIMITES, EXPEDITEUR, composer, invitation, accorder, nettoyerNom, nettoyerMessage } = window.Voeux;
   const $ = (id) => document.getElementById(id);
   const formulaire = $('formulaire');
 
   $('nom').maxLength = LIMITES.nom;
+  $('de').maxLength = LIMITES.nom;
+  // Les visiteurs arrivent depuis la fin des vœux (?invite=1) : à eux de signer.
+  const invite = new URLSearchParams(window.location.search).has('invite');
+  if (!invite) $('de').value = EXPEDITEUR;
   $('message').maxLength = LIMITES.message;
 
   for (const [cle, r] of Object.entries(RELATIONS)) {
@@ -28,6 +32,7 @@
   function lire() {
     return {
       nom: nettoyerNom($('nom').value),
+      de: nettoyerNom($('de').value),
       sexe: choisi('sexe'),
       relation: choisi('relation'),
       message: nettoyerMessage($('message').value)
@@ -38,7 +43,9 @@
     const p = new URLSearchParams();
     // La relation passe en dernier : WhatsApp exclut du lien la ponctuation finale,
     // ce qui rognerait un message placé au bout.
-    for (const cle of ['nom', 'sexe', 'message', 'relation']) if (d[cle]) p.set(cle, d[cle]);
+    for (const cle of ['nom', 'de', 'sexe', 'message', 'relation']) {
+      if (d[cle] && !(cle === 'de' && d.de === EXPEDITEUR)) p.set(cle, d[cle]);
+    }
     return p;
   }
 
@@ -58,12 +65,14 @@
     $('a-salut').textContent = c.salut;
     $('a-message').textContent = c.message;
     $('a-formule').textContent = c.formule;
-    $('a-signature').textContent = c.signature;
+    $('a-signature').textContent = d.de ? c.signature : 'Votre prénom';
     $('compte').textContent = `${$('message').value.length} / ${LIMITES.message}`;
-    if (d.nom) signalerErreur('');
+    if (d.nom) signalerErreur('nom', '');
+    if (d.de) signalerErreur('de', '');
     // Une fois généré, le lien suit les corrections : jamais de lien périmé.
-    $('resultat').hidden = !(genere && d.nom);
-    if (genere && d.nom) {
+    const pret = genere && d.nom && d.de;
+    $('resultat').hidden = !pret;
+    if (pret) {
       const lien = adresse(d);
       $('lien').value = lien;
       $('lien-titre').textContent = `Le lien pour ${d.nom}`;
@@ -73,9 +82,9 @@
     }
   }
 
-  function signalerErreur(texte) {
-    $('nom-erreur').textContent = texte;
-    if (texte) $('nom').setAttribute('aria-invalid', 'true'); else $('nom').removeAttribute('aria-invalid');
+  function signalerErreur(champ, texte) {
+    $(champ + '-erreur').textContent = texte;
+    if (texte) $(champ).setAttribute('aria-invalid', 'true'); else $(champ).removeAttribute('aria-invalid');
   }
 
   async function copier() {
@@ -106,7 +115,10 @@
 
   formulaire.addEventListener('submit', (e) => {
     e.preventDefault();
-    if (!lire().nom) { signalerErreur('Indiquez un prénom pour générer le lien.'); $('nom').focus(); return; }
+    const d = lire();
+    if (!d.de) signalerErreur('de', 'Indiquez votre prénom pour signer les vœux.');
+    if (!d.nom) signalerErreur('nom', 'Indiquez un prénom pour générer le lien.');
+    if (!d.nom || !d.de) { $(d.nom ? 'de' : 'nom').focus(); return; }
     genere = true;
     rafraichir();
     const calme = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -116,7 +128,9 @@
   $('copier').addEventListener('click', copier);
   $('lien').addEventListener('focus', () => $('lien').select());
   $('autre').addEventListener('click', () => {
+    const signature = $('de').value; // on signe rarement deux fois différemment
     formulaire.reset();
+    $('de').value = signature;
     genere = false;
     rafraichir();
     window.scrollTo(0, 0);

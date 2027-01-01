@@ -12,6 +12,7 @@ HTML, CSS et JavaScript natifs. Aucune dépendance, aucune compilation, aucune r
 | Paramètre | Valeurs | Si absent ou invalide |
 |---|---|---|
 | `nom` | prénom, 40 caractères au plus | vœux sans prénom |
+| `de` | prénom de la personne qui envoie, 40 caractères au plus | signé « Kiswendsida » |
 | `sexe` | `f` ou `m` (`féminin`, `masculin`, `femme`, `homme` acceptés) | déduit de la relation si possible, sinon tournure neutre |
 | `relation` | `maman`, `papa`, `frere`, `soeur`, `grandfrere`, `grandesoeur`, `ami`, `amie`, `cousin`, `cousine`, `tantie`, `collegue`, `partenaire`, `personnespeciale` | message neutre |
 | `message` | texte libre, 600 caractères au plus | message prévu pour la relation |
@@ -20,9 +21,13 @@ Accents, majuscules, espaces et tirets sont tolérés : `Grande sœur` équivaut
 
 `tantie`, `collegue` et `partenaire` (compris comme partenaire professionnel) utilisent le vouvoiement ; les autres relations, le tutoiement.
 
+## Ouvert à tous
+
+À la fin des vœux, « Créer mes propres vœux » mène à `generateur.html?invite=1`, où la signature est vide et obligatoire. Ouvert sans `invite`, le générateur est déjà signé « Kiswendsida ».
+
 ## Modifier les textes
 
-Tout est dans `js/messages.js` : signature (`EXPEDITEUR`), messages par relation, cinq souhaits, message d'invitation WhatsApp.
+Tout est dans `js/messages.js` : signature par défaut (`EXPEDITEUR`), messages par relation, cinq souhaits, message d'invitation WhatsApp.
 
 ## Fichiers
 

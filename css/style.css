@@ -221,7 +221,8 @@ h1:focus, h2:focus { outline: none; }
 .signature { margin-top: .16em; font-size: clamp(62px, 18.4vw, 168px); }
 .cadre-paraphe { width: min(76vw, 520px); height: clamp(44px, 8vh, 72px); }
 .envoi { margin-top: clamp(24px, 5vh, 44px); font-size: clamp(19px, 5vw, 23px); }
-.final .discret { margin-top: clamp(40px, 9vh, 88px); color: var(--ivoire); }
+.suites { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 12px; margin-top: clamp(32px, 8vh, 80px); }
+.suites .discret { display: inline-flex; align-items: center; color: var(--ivoire); }
 
 .sans-script { position: relative; max-width: 30em; margin: 20vh auto 0; padding: 0 24px; font-size: 21px; line-height: 1.5; text-align: center; }
 
@@ -246,7 +247,7 @@ h1:focus, h2:focus { outline: none; }
   .signature { font-size: 27vh; }
   .cadre-paraphe { height: 30px; }
   .envoi { margin-top: 8px; }
-  .final .discret { margin-top: 6px; }
+  .suites { margin-top: 2px; }
 }
 
 /* ------------------------------------------------------ Mouvement réduit -- */

@@ -236,7 +236,7 @@
     await attendre(2100);
     montrer(document.querySelector('.envoi'));
     await attendre(1300);
-    montrer($('revoir'));
+    montrer($('suites'));
   });
 
   /* ------------------------------------------------------- Branchements -- */
