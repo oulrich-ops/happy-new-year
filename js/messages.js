@@ -86,6 +86,18 @@
       message: "Nos histoires de famille me font toujours sourire, et tu es dans les meilleures. Que cette année t'apporte la santé, la joie, et la réussite dans ce qui te tient à cœur. Hâte de te revoir et de rattraper le temps perdu.",
       formule: 'Bien affectueusement,'
     },
+    tante: {
+      libelle: 'Tante', genre: 'f', pendant: 'oncle', adresse: 'vous',
+      salut: 'À ma chère tante,',
+      message: "Merci pour votre gentillesse, vos conseils et votre place dans la famille. Que 2027 vous garde en bonne santé, dans la paix et la joie, avec tous ceux que vous aimez.",
+      formule: 'Avec respect et affection,'
+    },
+    oncle: {
+      libelle: 'Oncle', genre: 'm', pendant: 'tante', adresse: 'vous',
+      salut: 'À mon cher oncle,',
+      message: "Merci pour vos conseils, votre présence et votre place dans la famille. Que 2027 vous apporte la santé, la paix et la réussite dans tout ce que vous entreprenez.",
+      formule: 'Avec respect et affection,'
+    },
     tantie: {
       libelle: 'Tantie', genre: 'f', adresse: 'vous',
       salut: 'À ma chère tantie,',
